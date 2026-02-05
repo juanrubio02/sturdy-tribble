@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    container_name: workflow-orchestrator-api
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    volumes:
+      - workflow_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  workflow_data:
